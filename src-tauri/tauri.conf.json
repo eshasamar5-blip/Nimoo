@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Nimoo",
+  "version": "0.2.0",
+  "identifier": "app.nimoo.prayers",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "create": false,
+        "label": "main",
+        "visible": false,
+        "title": "Nimoo",
+        "width": 1024,
+        "height": 700,
+        "minWidth": 760,
+        "minHeight": 560,
+        "center": true
+      },
+      {
+        "create": false,
+        "label": "pet",
+        "title": "Nimoo companion",
+        "url": "index.html?pet",
+        "width": 104,
+        "height": 104,
+        "transparent": true,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "resizable": false,
+        "visible": false,
+        "shadow": false
+      }
+    ],
+    "security": {
+      "capabilities": [
+        {
+          "identifier": "local",
+          "windows": ["main", "pet"],
+          "permissions": [
+            "core:default",
+            "autostart:default",
+            "autostart:allow-enable",
+            "autostart:allow-disable",
+            "autostart:allow-is-enabled"
+          ]
+        }
+      ],
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.png", "icons/icon.ico"]
+  }
+}

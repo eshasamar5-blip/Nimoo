@@ -1,0 +1,50 @@
+/* Countries and their cities/towns for prayer times, with the usual calculation method and Asr
+   school for each country (both can be changed). Coordinates are city centres. Any other town can
+   be found with the search in settings (Open-Meteo geocoding, needs internet once). */
+(function () {
+  const C = (code, name, method, asr, tz, cities) => ({ code, name, method, asr, cities: cities.map(([n, lat, lon, z]) => ({ name: n, lat, lon, tz: z || tz })) });
+  window.EchoPrayerPlaces = [
+    C('AF', 'Afghanistan', 'Karachi', 'hanafi', 'Asia/Kabul', [['Kabul', 34.53, 69.17], ['Herat', 34.35, 62.2], ['Kandahar', 31.63, 65.71], ['Mazar-i-Sharif', 36.71, 67.11], ['Jalalabad', 34.43, 70.45]]),
+    C('DZ', 'Algeria', 'MWL', 'standard', 'Africa/Algiers', [['Algiers', 36.75, 3.06], ['Oran', 35.7, -0.63], ['Constantine', 36.37, 6.61]]),
+    C('AU', 'Australia', 'MWL', 'standard', 'Australia/Sydney', [['Sydney', -33.87, 151.21], ['Melbourne', -37.81, 144.96, 'Australia/Melbourne'], ['Brisbane', -27.47, 153.03, 'Australia/Brisbane'], ['Perth', -31.95, 115.86, 'Australia/Perth'], ['Adelaide', -34.93, 138.6, 'Australia/Adelaide']]),
+    C('BH', 'Bahrain', 'Gulf', 'standard', 'Asia/Bahrain', [['Manama', 26.23, 50.59]]),
+    C('BD', 'Bangladesh', 'Karachi', 'hanafi', 'Asia/Dhaka', [['Dhaka', 23.81, 90.41], ['Chattogram', 22.36, 91.78], ['Sylhet', 24.89, 91.87], ['Khulna', 22.85, 89.54], ['Rajshahi', 24.37, 88.6], ['Rangpur', 25.75, 89.25], ['Cumilla', 23.46, 91.18], ['Mymensingh', 24.75, 90.41], ['Barishal', 22.7, 90.37]]),
+    C('CA', 'Canada', 'ISNA', 'standard', 'America/Toronto', [['Toronto', 43.65, -79.38], ['Mississauga', 43.59, -79.64], ['Montreal', 45.5, -73.57], ['Ottawa', 45.42, -75.7], ['Calgary', 51.05, -114.07, 'America/Edmonton'], ['Edmonton', 53.55, -113.49, 'America/Edmonton'], ['Vancouver', 49.28, -123.12, 'America/Vancouver']]),
+    C('EG', 'Egypt', 'Egypt', 'standard', 'Africa/Cairo', [['Cairo', 30.04, 31.24], ['Alexandria', 31.2, 29.92], ['Giza', 30.01, 31.21], ['Luxor', 25.69, 32.64], ['Aswan', 24.09, 32.9]]),
+    C('FR', 'France', 'France', 'standard', 'Europe/Paris', [['Paris', 48.86, 2.35], ['Marseille', 43.3, 5.37], ['Lyon', 45.76, 4.84], ['Lille', 50.63, 3.06], ['Toulouse', 43.6, 1.44]]),
+    C('DE', 'Germany', 'MWL', 'standard', 'Europe/Berlin', [['Berlin', 52.52, 13.4], ['Hamburg', 53.55, 9.99], ['Munich', 48.14, 11.58], ['Cologne', 50.94, 6.96], ['Frankfurt', 50.11, 8.68]]),
+    C('IN', 'India', 'Karachi', 'hanafi', 'Asia/Kolkata', [['Delhi', 28.61, 77.21], ['Mumbai', 19.08, 72.88], ['Hyderabad', 17.39, 78.49], ['Bengaluru', 12.97, 77.59], ['Kolkata', 22.57, 88.36], ['Chennai', 13.08, 80.27], ['Lucknow', 26.85, 80.95], ['Ahmedabad', 23.02, 72.57], ['Srinagar', 34.08, 74.8], ['Bhopal', 23.26, 77.41], ['Patna', 25.59, 85.14], ['Kozhikode', 11.26, 75.78], ['Aligarh', 27.88, 78.08], ['Malappuram', 11.07, 76.07]]),
+    C('ID', 'Indonesia', 'Kemenag', 'standard', 'Asia/Jakarta', [['Jakarta', -6.21, 106.85], ['Surabaya', -7.25, 112.75], ['Bandung', -6.92, 107.61], ['Medan', 3.6, 98.67], ['Semarang', -6.97, 110.42], ['Yogyakarta', -7.8, 110.36], ['Pontianak', -0.03, 109.33], ['Makassar', -5.15, 119.43, 'Asia/Makassar'], ['Banda Aceh', 5.55, 95.32]]),
+    C('IR', 'Iran', 'Tehran', 'standard', 'Asia/Tehran', [['Tehran', 35.69, 51.39], ['Mashhad', 36.3, 59.61], ['Isfahan', 32.65, 51.67], ['Shiraz', 29.59, 52.58], ['Tabriz', 38.08, 46.29]]),
+    C('IQ', 'Iraq', 'Egypt', 'standard', 'Asia/Baghdad', [['Baghdad', 33.32, 44.36], ['Basra', 30.51, 47.78], ['Mosul', 36.34, 43.13], ['Erbil', 36.19, 44.01], ['Najaf', 32.0, 44.34], ['Karbala', 32.62, 44.02]]),
+    C('JO', 'Jordan', 'Egypt', 'standard', 'Asia/Amman', [['Amman', 31.95, 35.93], ['Zarqa', 32.07, 36.09], ['Irbid', 32.56, 35.85]]),
+    C('KW', 'Kuwait', 'Kuwait', 'standard', 'Asia/Kuwait', [['Kuwait City', 29.38, 47.99]]),
+    C('MY', 'Malaysia', 'JAKIM', 'standard', 'Asia/Kuala_Lumpur', [['Kuala Lumpur', 3.14, 101.69], ['George Town', 5.41, 100.33], ['Johor Bahru', 1.49, 103.74], ['Kota Bharu', 6.13, 102.24], ['Kota Kinabalu', 5.98, 116.07], ['Kuching', 1.55, 110.36]]),
+    C('MA', 'Morocco', 'MWL', 'standard', 'Africa/Casablanca', [['Casablanca', 33.57, -7.59], ['Rabat', 34.02, -6.84], ['Marrakesh', 31.63, -8.01], ['Fes', 34.03, -5.0], ['Tangier', 35.76, -5.83]]),
+    C('NG', 'Nigeria', 'MWL', 'standard', 'Africa/Lagos', [['Lagos', 6.52, 3.38], ['Kano', 12.0, 8.52], ['Abuja', 9.08, 7.4], ['Kaduna', 10.52, 7.44], ['Sokoto', 13.06, 5.24]]),
+    C('OM', 'Oman', 'Gulf', 'standard', 'Asia/Muscat', [['Muscat', 23.59, 58.41], ['Salalah', 17.02, 54.09]]),
+    C('PK', 'Pakistan', 'Karachi', 'hanafi', 'Asia/Karachi', [
+      ['Abbottabad', 34.15, 73.21], ['Attock', 33.77, 72.36], ['Badin', 24.66, 68.84], ['Bahawalnagar', 29.99, 73.25], ['Bahawalpur', 29.4, 71.68], ['Bannu', 32.99, 70.6], ['Bhakkar', 31.63, 71.07],
+      ['Burewala', 30.17, 72.65], ['Chakwal', 32.93, 72.86], ['Charsadda', 34.15, 71.73], ['Chiniot', 31.72, 72.98], ['Chitral', 35.85, 71.79], ['Dera Ghazi Khan', 30.05, 70.63], ['Dera Ismail Khan', 31.83, 70.9],
+      ['Faisalabad', 31.42, 73.08], ['Gilgit', 35.92, 74.31], ['Gujranwala', 32.16, 74.19], ['Gujrat', 32.57, 74.08], ['Gwadar', 25.12, 62.33], ['Hafizabad', 32.07, 73.69], ['Haripur', 33.99, 72.93],
+      ['Hub', 25.05, 66.89], ['Hyderabad', 25.4, 68.37], ['Islamabad', 33.69, 73.05], ['Jacobabad', 28.28, 68.44], ['Jhang', 31.27, 72.32], ['Jhelum', 32.93, 73.73], ['Kamoke', 31.97, 74.22],
+      ['Karachi', 24.86, 67.01], ['Kasur', 31.12, 74.45], ['Khairpur', 27.53, 68.76], ['Khanewal', 30.3, 71.93], ['Khushab', 32.3, 72.35], ['Khuzdar', 27.81, 66.61], ['Kohat', 33.58, 71.44],
+      ['Kotli', 33.52, 73.9], ['Lahore', 31.55, 74.34], ['Larkana', 27.56, 68.21], ['Layyah', 30.96, 70.94], ['Lodhran', 29.54, 71.63], ['Mandi Bahauddin', 32.58, 73.49], ['Mansehra', 34.33, 73.2],
+      ['Mardan', 34.2, 72.04], ['Mianwali', 32.58, 71.54], ['Mingora (Swat)', 34.78, 72.36], ['Mirpur (AJK)', 33.15, 73.75], ['Mirpur Khas', 25.53, 69.01], ['Multan', 30.2, 71.47], ['Muridke', 31.8, 74.26],
+      ['Muzaffarabad', 34.37, 73.47], ['Muzaffargarh', 30.07, 71.19], ['Narowal', 32.1, 74.87], ['Nawabshah', 26.24, 68.41], ['Nowshera', 34.02, 71.98], ['Okara', 30.81, 73.45], ['Pakpattan', 30.34, 73.39],
+      ['Peshawar', 34.01, 71.58], ['Quetta', 30.18, 66.98], ['Rahim Yar Khan', 28.42, 70.3], ['Rajanpur', 29.1, 70.33], ['Rawalpindi', 33.6, 73.04], ['Sadiqabad', 28.31, 70.13], ['Sahiwal', 30.66, 73.11],
+      ['Sargodha', 32.08, 72.67], ['Sheikhupura', 31.71, 73.99], ['Shikarpur', 27.96, 68.64], ['Sialkot', 32.49, 74.53], ['Sibi', 29.54, 67.88], ['Skardu', 35.3, 75.63], ['Sukkur', 27.7, 68.86],
+      ['Swabi', 34.12, 72.47], ['Thatta', 24.75, 67.92], ['Toba Tek Singh', 30.97, 72.48], ['Turbat', 26.0, 63.04], ['Vehari', 30.04, 72.35], ['Wazirabad', 32.44, 74.12], ['Zhob', 31.34, 69.45]]),
+    C('QA', 'Qatar', 'Qatar', 'standard', 'Asia/Qatar', [['Doha', 25.29, 51.53], ['Al Wakrah', 25.17, 51.6]]),
+    C('RU', 'Russia', 'Russia', 'standard', 'Europe/Moscow', [['Moscow', 55.76, 37.62], ['Kazan', 55.79, 49.12], ['Ufa', 54.74, 55.97, 'Asia/Yekaterinburg'], ['Grozny', 43.32, 45.69], ['Makhachkala', 42.98, 47.5]]),
+    C('SA', 'Saudi Arabia', 'Makkah', 'standard', 'Asia/Riyadh', [['Makkah', 21.39, 39.86], ['Madinah', 24.47, 39.61], ['Riyadh', 24.71, 46.68], ['Jeddah', 21.49, 39.19], ['Dammam', 26.43, 50.1], ['Taif', 21.27, 40.42], ['Tabuk', 28.38, 36.57], ['Abha', 18.22, 42.51]]),
+    C('SG', 'Singapore', 'Singapore', 'standard', 'Asia/Singapore', [['Singapore', 1.35, 103.82]]),
+    C('ZA', 'South Africa', 'MWL', 'standard', 'Africa/Johannesburg', [['Johannesburg', -26.2, 28.05], ['Cape Town', -33.92, 18.42], ['Durban', -29.86, 31.03], ['Pretoria', -25.75, 28.19]]),
+    C('TN', 'Tunisia', 'MWL', 'standard', 'Africa/Tunis', [['Tunis', 36.81, 10.18], ['Sfax', 34.74, 10.76]]),
+    C('TR', 'Türkiye', 'Turkey', 'standard', 'Europe/Istanbul', [['Istanbul', 41.01, 28.98], ['Ankara', 39.93, 32.86], ['Izmir', 38.42, 27.14], ['Bursa', 40.19, 29.06], ['Konya', 37.87, 32.48], ['Antalya', 36.9, 30.7], ['Gaziantep', 37.07, 37.38]]),
+    C('AE', 'United Arab Emirates', 'Dubai', 'standard', 'Asia/Dubai', [['Dubai', 25.2, 55.27], ['Abu Dhabi', 24.45, 54.38], ['Sharjah', 25.35, 55.42], ['Ajman', 25.41, 55.51], ['Al Ain', 24.21, 55.74]]),
+    C('GB', 'United Kingdom', 'MWL', 'standard', 'Europe/London', [['London', 51.51, -0.13], ['Birmingham', 52.49, -1.89], ['Manchester', 53.48, -2.24], ['Bradford', 53.8, -1.76], ['Leicester', 52.64, -1.13], ['Glasgow', 55.86, -4.25], ['Leeds', 53.8, -1.55], ['Blackburn', 53.75, -2.48]]),
+    C('US', 'United States', 'ISNA', 'standard', 'America/New_York', [['New York', 40.71, -74.01], ['Chicago', 41.88, -87.63, 'America/Chicago'], ['Houston', 29.76, -95.37, 'America/Chicago'], ['Dallas', 32.78, -96.8, 'America/Chicago'], ['Los Angeles', 34.05, -118.24, 'America/Los_Angeles'],
+      ['Dearborn', 42.32, -83.18, 'America/Detroit'], ['Washington, D.C.', 38.91, -77.04], ['Atlanta', 33.75, -84.39], ['Minneapolis', 44.98, -93.27, 'America/Chicago'], ['Phoenix', 33.45, -112.07, 'America/Phoenix'], ['San Francisco', 37.77, -122.42, 'America/Los_Angeles']]),
+  ];
+})();

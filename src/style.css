@@ -1,0 +1,258 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    700 16px "Nunito Variable",
+    sans-serif;
+  color: #292442;
+  overflow: hidden;
+}
+.canvas {
+  display: grid;
+  place-items: center;
+  background: #f7f6fc;
+  width: 100vw;
+  height: 100vh;
+  grid-template-columns: 100%;
+  grid-template-rows: 100%;
+}
+.art {
+  position: relative;
+  white-space: pre;
+  user-select: none;
+  flex: none;
+}
+.art div,
+.art img {
+  position: absolute;
+}
+.art img {
+  pointer-events: none;
+}
+.art [role="button"] {
+  cursor: pointer;
+}
+.art [role="button"]:hover {
+  filter: brightness(0.965);
+}
+.art [role="button"]:focus-visible {
+  outline: 3px solid #8561ed;
+  outline-offset: -3px;
+}
+.companion {
+  width: 100%;
+  height: 100%;
+}
+.companion > div:nth-child(2) {
+  box-shadow: 0 3px 9px #29244226;
+}
+.companion:is(.now, .joy, .before, .again) > div:first-child {
+  animation: hop 0.48s ease-in-out 2;
+}
+.companion.after > div:first-child {
+  animation: tilt 0.27s 4 alternate;
+}
+@keyframes hop {
+  50% {
+    translate: 0 -9px;
+  }
+}
+@keyframes tilt {
+  to {
+    rotate: 6deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .companion > div {
+    animation: none !important;
+  }
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #29244255;
+  z-index: 10;
+}
+.panel {
+  padding: 26px;
+  max-height: 90vh;
+  overflow: auto;
+  background: white;
+  width: min(500px, 96vw);
+  border-radius: 22px;
+  box-shadow: 0 14px 60px #30254325;
+}
+h2 {
+  margin: 0 0 18px;
+  font-size: 23px;
+  font-weight: 900;
+}
+label,
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee9ff;
+}
+footer {
+  border: none;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+input,
+select,
+button {
+  padding: 10px 14px;
+  background: #f7f6fc;
+  border: none;
+  border-radius: 12px;
+  color: #6845cd;
+  font:
+    800 15px "Nunito Variable",
+    sans-serif;
+  max-width: 65%;
+}
+button {
+  cursor: pointer;
+  background: #6845cd;
+  color: white;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+input[type="checkbox"] {
+  accent-color: #6845cd;
+  width: 20px;
+  height: 20px;
+}
+.soft {
+  color: #6845cd;
+  background: #eee9ff;
+}
+.week {
+  display: flex;
+  gap: 6px;
+  margin-block: 16px;
+}
+.week button {
+  flex: 1;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #292442;
+  color: white;
+  padding: 12px 23px;
+  border-radius: 16px;
+  z-index: 20;
+}
+.companion > div:first-child[data-layer="5:1020"] {
+  box-shadow: 0 3px 9px #29244226;
+}
+.askButton {
+  display: flex;
+  gap: 10px;
+  width: 192px;
+  max-width: none;
+  align-items: center;
+  justify-content: center;
+  background: #e9e0ff;
+  color: #5431ac;
+}
+.aihead,
+.ask,
+.examples {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.aihead {
+  padding: 10px;
+  background: #eae4ff;
+  border-radius: 18px;
+  margin-bottom: 12px;
+}
+.aihead .art {
+  height: 78px;
+  width: 78px;
+}
+.aihead .art > div {
+  left: 0 !important;
+  top: 0 !important;
+  transform-origin: top left;
+  transform: scale(0.48);
+}
+.aihead strong {
+  font-size: 18px;
+}
+.ask input {
+  flex: 1;
+  min-width: 0;
+}
+.reply {
+  color: #473284;
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.examples {
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.examples button {
+  padding: 6px 9px;
+  font-size: 13px;
+  max-width: 100%;
+}
+.panel small {
+  display: block;
+  color: #605977;
+  line-height: 1.38;
+  margin: 6px 0;
+}
+.panel table {
+  width: 100%;
+  font-size: 14px;
+  text-align: right;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+.panel th {
+  background: #d7f6e8;
+}
+.panel td,
+.panel th {
+  padding: 6px;
+  border-bottom: 1px solid #eee9ff;
+}
+.panel :is(td, th):first-child {
+  text-align: left;
+}
+.toast {
+  pointer-events: none;
+}
+.aihead .art {
+  flex: none;
+}
+.ask input {
+  max-width: none;
+}
+.panel:has(.ask) {
+  width: min(552px, 96vw);
+  padding: 20px 24px;
+}
+.panel:has(.ask) h2 {
+  margin-bottom: 10px;
+}
+.panel:has(.ask) footer {
+  margin-top: 2px;
+  padding-bottom: 0;
+}
